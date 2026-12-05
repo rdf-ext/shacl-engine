@@ -5,6 +5,11 @@
   rdfs:label "Miscellaneous tests";
   rdfs:comment "Tests are based on tests from rdf-validate-shacl.";
   mf:include
+    <cache-and-concurrent.ttl>,
+    <cache-or-node.ttl>,
+    <cache-qualifiedValueShape-shared.ttl>,
+    <cache-qualifiedValueShapesDisjoint.ttl>,
+    <cache-root-shapes.ttl>,
     <closed-false.ttl>,
     <disjoint-multi.ttl>,
     <equals-multi.ttl>,
