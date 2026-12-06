@@ -1,0 +1,72 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+# Regression test for https://github.com/rdf-ext/shacl-engine/issues/43
+# ex:P is used in both sh:or branches, nested deeper in ex:A than in ex:B. The result of ex:P must be taken from the
+# cache for ex:B, and ex:B must not conform.
+# The shapes and data must be defined before the test entry. Shapes are processed in the order of first appearance.
+ex:S a sh:NodeShape;
+  sh:targetNode ex:a;
+  sh:or (ex:A ex:B).
+
+ex:A a sh:NodeShape;
+  sh:or (ex:A1).
+
+ex:A1 a sh:NodeShape;
+  sh:property ex:P.
+
+ex:B a sh:NodeShape;
+  sh:property ex:P.
+
+ex:P a sh:PropertyShape;
+  sh:path ex:p;
+  sh:in (true).
+
+ex:a ex:p false.
+
+<> a mf:Manifest;
+  mf:entries (<or-shared-shape-details>).
+
+<or-shared-shape-details> a sht:Validate;
+  rdfs:label "Test of sh:or with details and a shared nested shape in multiple branches";
+  mf:action [
+    sht:dataGraph <>;
+    sht:shapesGraph <>
+  ];
+  mf:result [ a sh:ValidationReport;
+    sh:conforms false;
+    sh:result [ a sh:ValidationResult;
+      sh:detail [ a sh:ValidationResult;
+        sh:detail [ a sh:ValidationResult;
+          sh:focusNode ex:a;
+          sh:resultMessage "Value is not in true";
+          sh:resultPath ex:p;
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:InConstraintComponent;
+          sh:sourceShape ex:P;
+          sh:value false
+        ];
+        sh:focusNode ex:a;
+        sh:resultSeverity sh:Violation;
+        sh:sourceConstraintComponent sh:OrConstraintComponent;
+        sh:sourceShape ex:A;
+        sh:value ex:a
+      ], [ a sh:ValidationResult;
+        sh:focusNode ex:a;
+        sh:resultMessage "Value is not in true";
+        sh:resultPath ex:p;
+        sh:resultSeverity sh:Violation;
+        sh:sourceConstraintComponent sh:InConstraintComponent;
+        sh:sourceShape ex:P;
+        sh:value false
+      ];
+      sh:focusNode ex:a;
+      sh:resultSeverity sh:Violation;
+      sh:sourceConstraintComponent sh:OrConstraintComponent;
+      sh:sourceShape ex:S;
+      sh:value ex:a
+    ]
+  ].
