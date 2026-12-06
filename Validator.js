@@ -64,7 +64,7 @@ class Validator {
 
     if (shapes) {
       // if shapes are given, use only the term for the lookup in the ptr from the constructor
-      shapes = shapes.map(shape => this.shape(this.shapesPtr.node(shape.terms)))
+      shapes = [...shapes].flatMap(shape => shape.terms).map(term => this.shape(this.shapesPtr.node([term])))
     } else {
       shapes = this.shapes.values()
     }
