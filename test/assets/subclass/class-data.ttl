@@ -1,0 +1,8 @@
+@prefix ex: <http://example.org/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+ex:Dog rdfs:subClassOf ex:Animal.
+
+ex:rex a ex:Dog.
+
+ex:tom a ex:Cat.
