@@ -88,6 +88,7 @@ class ValidationTest extends Test {
     this.options.coverage = hasTraceSeverity // hasCoverageResultType
     this.options.debug = hasDebugSeverity
     this.options.details = hasDetails
+    this.options.subClassOfInShapesGraph = this.action.out(ns.shn.subClassOfInShapesGraph).value === 'true'
 
     return this
   }

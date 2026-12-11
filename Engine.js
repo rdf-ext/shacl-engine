@@ -1,5 +1,6 @@
 import TermSet from '@rdfjs/term-set'
 import { PathList } from 'grapoi'
+import ClassResolver from './lib/ClassResolver.js'
 import constraints from './lib/constraints.js'
 import functions from './lib/functions.js'
 import * as ns from './lib/namespaces.js'
@@ -63,6 +64,7 @@ class Engine {
 
   async eval (data, expression) {
     const context = new FunctionContext({
+      classResolver: ClassResolver.fromEngine(this, data.dataset),
       engine: this,
       expression,
       factory: this.factory,
@@ -82,6 +84,7 @@ class Engine {
   async validate (data, shapes) {
     const focusNode = new PathList({ ...data, factory: this.factory })
     const context = new ValidationContext({
+      classResolver: ClassResolver.fromEngine(this, focusNode.dataset),
       engine: this,
       factory: this.factory,
       functionRegistry: this.functionRegistry,

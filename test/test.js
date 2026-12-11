@@ -13,7 +13,8 @@ import Test from './support/Test.js'
       message: 'assets/message/manifest.ttl',
       miscellaneous: 'assets/misc/manifest.ttl',
       severity: 'assets/severity/manifest.ttl',
-      sparql: 'assets/sparql/manifest.ttl'
+      sparql: 'assets/sparql/manifest.ttl',
+      'subclass lookup': 'assets/subclass/manifest.ttl'
     }
 
     const functions = {

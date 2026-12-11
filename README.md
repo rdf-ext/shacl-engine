@@ -90,6 +90,8 @@ The second argument is an object for various options:
 - `debug`: Generate debug results for successful validations. (*optional*)
 - `details`: Generate nested result details. (*optional*)
 - `factory`: A RDF/JS [DataFactory](http://rdf.js.org/data-model-spec/#datafactory-interface), which is used to generate the report (*required*).
+- `subClassOfInShapesGraph`: Boolean flag to look up `rdfs:subClassOf` triples in the shapes graph in addition to the data graph. (*optional*)
+  By default, only the data graph is used, as defined in SHACL 1.2.
 - `trace`: Generate results for path traversing. (*optional*)
 
 The validations can be executed with the `.validate(data, shapes)` method.

@@ -1,0 +1,10 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+<> a mf:Manifest;
+  rdfs:label "Subclass lookup tests";
+  mf:include
+    <class.ttl>,
+    <closed-byTypes.ttl>,
+    <rootClass.ttl>,
+    <targetClass.ttl>.
