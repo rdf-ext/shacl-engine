@@ -5,7 +5,11 @@
 <>
 	a mf:Manifest ;
 	rdfs:label "Tests converted from http://datashapes.org/sh/tests/tests/sparql/component" ;
+	#TODO mf:include <message-001.ttl> ;
+	#TODO mf:include <nodeValidator-select-001.ttl> ;
+	#TODO mf:include <noValidator-001.ttl> ;
 	#TODO mf:include <optional-001.ttl> ;
 	#TODO mf:include <propertyValidator-select-001.ttl> ;
+	#TODO mf:include <propertyValidator-select-002.ttl> ;
 	#TODO mf:include <validator-001.ttl> ;
 	.
