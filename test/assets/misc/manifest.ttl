@@ -3,8 +3,13 @@
 
 <> a mf:Manifest;
   rdfs:label "Miscellaneous tests";
-  rdfs:comment "Tests are based on tests from rdf-validate-shacl.";
   mf:include
+    <cache-and-concurrent.ttl>,
+    <cache-or-node.ttl>,
+    <cache-qualifiedValueShape-shared.ttl>,
+    <cache-qualifiedValueShapesDisjoint.ttl>,
+    <cache-root-shapes.ttl>,
+    # tests are based on tests from rdf-validate-shacl
     <closed-false.ttl>,
     <lessThan-more-types.ttl>,
     <inheritance-multi-level.ttl>,

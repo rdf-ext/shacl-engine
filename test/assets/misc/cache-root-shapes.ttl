@@ -1,0 +1,46 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<cache-root-shapes>).
+
+# The shapes and data must be defined before the test entry. Shapes are processed in the order of first appearance,
+# and the expected report would otherwise change the order, so the test would no longer trigger the cache bug.
+ex:N
+  sh:property [
+      sh:path ex:s;
+      sh:minCount 1
+    ].
+
+ex:S1 a sh:NodeShape;
+  sh:targetNode ex:a;
+  sh:or (ex:N [
+      sh:nodeKind sh:IRI
+    ]).
+
+ex:S2 a sh:NodeShape;
+  sh:targetNode ex:a;
+  sh:node ex:N.
+
+ex:a ex:p ex:b.
+
+<cache-root-shapes> a sht:Validate;
+  rdfs:label "Test of a node shape with a failing nested property shape used in sh:or and sh:node of different root shapes";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:a;
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:NodeConstraintComponent;
+          sh:sourceShape ex:S2;
+          sh:value ex:a
+        ]
+    ].

@@ -1,0 +1,50 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<cache-qualifiedValueShape-shared>).
+
+# The shapes and data must be defined before the test entry. Shapes are processed in the order of first appearance,
+# and the expected report would otherwise change the order, so the test would no longer trigger the cache bug.
+ex:Q
+  sh:property [
+      sh:path ex:s;
+      sh:minCount 1
+    ].
+
+ex:H a sh:NodeShape;
+  sh:targetNode ex:h;
+  sh:property ex:Pa, ex:Pb.
+
+ex:Pa
+  sh:path ex:digit;
+  sh:qualifiedValueShape ex:Q;
+  sh:qualifiedMaxCount 9.
+
+ex:Pb
+  sh:path ex:digit;
+  sh:qualifiedValueShape ex:Q;
+  sh:qualifiedMinCount 1.
+
+ex:h ex:digit ex:d.
+
+<cache-qualifiedValueShape-shared> a sht:Validate;
+  rdfs:label "Test of a qualified value shape with a failing nested property shape shared by sibling property shapes";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:h;
+          sh:resultPath ex:digit;
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent;
+          sh:sourceShape ex:Pb
+        ]
+    ].
