@@ -46,7 +46,7 @@
     "@rdfjs/parser-n3": "^2.2.0",
     "@rdfjs/traverser": "^0.1.4",
     "c8": "^12.0.0",
-    "mocha": "^11.7.6",
+    "mocha": "^12.0.3",
     "rdf-test": "^0.1.1",
     "rdf-utils-fs": "^3.0.1",
     "stream-chunks": "^1.0.0",
