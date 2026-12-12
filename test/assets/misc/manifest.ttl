@@ -9,6 +9,9 @@
     <cache-qualifiedValueShape-shared.ttl>,
     <cache-qualifiedValueShapesDisjoint.ttl>,
     <cache-root-shapes.ttl>,
+    <qualifiedValueShape-node.ttl>,
+    <qualifiedValueShapesDisjoint-no-siblings.ttl>,
+    <qualifiedValueShapesDisjoint-overlap.ttl>,
     # tests are based on tests from rdf-validate-shacl
     <closed-false.ttl>,
     <lessThan-more-types.ttl>,
