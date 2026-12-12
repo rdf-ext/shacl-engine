@@ -6,6 +6,7 @@
   rdfs:comment "Tests are based on the message tests from rdf-validate-shacl.";
   mf:include
     <empty.ttl>,
+    <equals-node-variable.ttl>,
     <from-constraint-component.ttl>,
     <from-shape-property.ttl>,
     <from-shape-property-multiple.ttl>,
