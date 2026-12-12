@@ -1,0 +1,32 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<equals-node-variable>).
+
+<equals-node-variable> a sht:Validate;
+  rdfs:label "Test of the sh:equals message with a variable at a node shape";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:Alice;
+          sh:resultMessage "Must have same values as <http://example.org/Bob>";
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:EqualsConstraintComponent;
+          sh:sourceShape ex:Shape;
+          sh:value ex:Bob
+        ]
+    ].
+
+ex:Alice ex:friend ex:Bob.
+
+ex:Shape a sh:NodeShape;
+  sh:equals ex:friend;
+  sh:targetNode ex:Alice.
