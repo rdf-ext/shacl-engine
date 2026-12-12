@@ -169,6 +169,15 @@ class NodeExpressionTest extends Test {
 
   async run ({ constraints, functions } = {}) {
     const engine = new Engine(this.data, { factory: rdf, constraints, functions, variables: this.variables })
+
+    if (ns.sht.Failure.equals(this.result.term)) {
+      await rejects(async () => {
+        await engine.eval(this.focusNode, this.nodeExpr)
+      })
+
+      return
+    }
+
     const result = await engine.eval(this.focusNode, this.nodeExpr)
     const actual = result.ptrs.map(ptr => ptr.term)
     const expected = [...this.result.list()].map(ptr => ptr.term)
