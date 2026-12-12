@@ -95,7 +95,7 @@ class Engine {
 
     if (shapes) {
       // if shapes are given, use only the term for the lookup in the ptr from the constructor
-      shapes = shapes.map(shape => context.getShape(this.shapesPtr.node(shape.terms)))
+      shapes = [...shapes].flatMap(shape => shape.terms).map(term => context.getShape(this.shapesPtr.node([term])))
     } else {
       this._initShapes(context)
       shapes = [...context.shapes.values()]
