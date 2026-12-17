@@ -1,0 +1,66 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<multi-path>).
+
+ex:rootShape a sh:NodeShape;
+  sh:property ex:sparqlShape;
+  sh:targetNode ex:resource.
+
+ex:sparqlShape a sh:PropertyShape;
+  sh:path ex:property;
+  sh:sparql ex:constraintGreater, ex:constraintNegative.
+
+ex:constraintGreater
+  sh:message "Value is greater than 10";
+  sh:select """
+    SELECT $this ?value WHERE {
+      $this $PATH ?value.
+      FILTER (?value > 10)
+    }
+  """.
+
+ex:constraintNegative
+  sh:message "Value is negative";
+  sh:select """
+    SELECT $this ?value WHERE {
+      $this $PATH ?value.
+      FILTER (?value < 0)
+    }
+  """.
+
+ex:resource
+  ex:property 5, 20, -1.
+
+<multi-path> a sht:Validate;
+  rdfs:label "Test of sh:sparql with multiple values in a property shape";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+    sh:conforms false;
+    sh:result [ a sh:ValidationResult;
+      sh:focusNode ex:resource;
+      sh:resultMessage "Value is greater than 10";
+      sh:resultPath ex:property;
+      sh:resultSeverity sh:Violation;
+      sh:sourceConstraint ex:constraintGreater;
+      sh:sourceConstraintComponent sh:SPARQLConstraintComponent;
+      sh:sourceShape ex:sparqlShape;
+      sh:value 20
+    ], [ a sh:ValidationResult;
+      sh:focusNode ex:resource;
+      sh:resultMessage "Value is negative";
+      sh:resultPath ex:property;
+      sh:resultSeverity sh:Violation;
+      sh:sourceConstraint ex:constraintNegative;
+      sh:sourceConstraintComponent sh:SPARQLConstraintComponent;
+      sh:sourceShape ex:sparqlShape;
+      sh:value -1
+    ]
+  ].

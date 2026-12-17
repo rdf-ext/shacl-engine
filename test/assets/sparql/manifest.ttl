@@ -6,6 +6,8 @@
   mf:include
     <debug.ttl>,
     <message.ttl>,
+    <multi.ttl>,
+    <multi-path.ttl>,
     <path.ttl>,
     <source.ttl>.
 
