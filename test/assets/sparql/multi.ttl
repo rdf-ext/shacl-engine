@@ -1,0 +1,69 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<multi>).
+
+ex:shape a sh:NodeShape;
+  sh:targetNode ex:valid, ex:invalidA, ex:invalidB;
+  sh:sparql ex:constraintA, ex:constraintB.
+
+ex:constraintA
+  sh:message "A requires B";
+  sh:select """
+    SELECT $this WHERE {
+      $this <http://example.org/a> ?a.
+      FILTER NOT EXISTS { $this <http://example.org/b> ?b }
+    }
+  """.
+
+ex:constraintB
+  sh:message "C requires D";
+  sh:select """
+    SELECT $this WHERE {
+      $this <http://example.org/c> ?c.
+      FILTER NOT EXISTS { $this <http://example.org/d> ?d }
+    }
+  """.
+
+ex:valid
+  ex:a "1"; ex:b "1";
+  ex:c "1"; ex:d "1".
+
+ex:invalidA
+  ex:a "1";
+  ex:c "1"; ex:d "1".
+
+ex:invalidB
+  ex:a "1"; ex:b "1";
+  ex:c "1".
+
+<multi> a sht:Validate;
+  rdfs:label "Test of sh:sparql with multiple values";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+    sh:conforms false;
+    sh:result [ a sh:ValidationResult;
+      sh:focusNode ex:invalidA;
+      sh:resultMessage "A requires B";
+      sh:resultSeverity sh:Violation;
+      sh:sourceConstraint ex:constraintA;
+      sh:sourceConstraintComponent sh:SPARQLConstraintComponent;
+      sh:sourceShape ex:shape;
+      sh:value ex:invalidA
+    ], [ a sh:ValidationResult;
+      sh:focusNode ex:invalidB;
+      sh:resultMessage "C requires D";
+      sh:resultSeverity sh:Violation;
+      sh:sourceConstraint ex:constraintB;
+      sh:sourceConstraintComponent sh:SPARQLConstraintComponent;
+      sh:sourceShape ex:shape;
+      sh:value ex:invalidB
+    ]
+  ].
