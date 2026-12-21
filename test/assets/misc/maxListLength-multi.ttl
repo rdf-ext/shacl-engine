@@ -1,0 +1,43 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<maxListLength-multi>).
+
+<maxListLength-multi> a sht:Validate;
+  rdfs:label "Test of sh:maxListLength with multiple values, where the smallest value is used";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:InvalidResource1;
+          sh:resultPath ex:list;
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:MaxListLengthConstraintComponent;
+          sh:sourceShape ex:PropertyShape;
+          sh:value _:list
+        ]
+    ].
+
+ex:TestShape a sh:NodeShape;
+  sh:targetNode ex:InvalidResource1, ex:ValidResource1;
+  sh:property ex:PropertyShape.
+
+ex:PropertyShape
+  sh:path ex:list;
+  sh:maxListLength 1, 2.
+
+ex:InvalidResource1
+  ex:list _:list.
+
+_:list rdf:first 1; rdf:rest (2).
+
+ex:ValidResource1
+  ex:list (1).

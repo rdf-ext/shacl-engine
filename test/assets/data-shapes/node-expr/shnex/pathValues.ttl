@@ -16,13 +16,13 @@
       <pathValues-none>
       <pathValues-withFocusNodeConstant>
       <pathValues-withFocusNodeExpression>
-      #TODO <pathValues-sequence>
-      #TODO <pathValues-sequence-no-duplicates>
+      <pathValues-sequence>
+      <pathValues-sequence-no-duplicates>
       <pathValues-alternative>
       <pathValues-zeroOrMore>
-      #TODO <pathValues-oneOrMore>
+      <pathValues-oneOrMore>
       <pathValues-zeroOrOne>
-      #TODO <pathValues-focusNode-empty>
+      <pathValues-focusNode-empty>
     ) ;
 .
 

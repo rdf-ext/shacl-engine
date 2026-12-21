@@ -13,9 +13,9 @@
   mf:entries (
       <min-empty>
       <min-list-3>
-      #TODO <min-mixed-numerics>
-      #TODO <min-strings>
-      #TODO <min-dates>
+      <min-mixed-numerics>
+      <min-strings>
+      <min-dates>
     ) ;
 .
 

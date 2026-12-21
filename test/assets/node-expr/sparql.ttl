@@ -1,0 +1,68 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix ex: <http://example.org/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#>.
+@prefix sparql: <http://www.w3.org/ns/sparql#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<> a mf:Manifest;
+  mf:entries (
+    <concat-language-case>
+    <multiply-negative-zero>
+    <abs-byte-in-range>
+    <abs-byte-out-of-range>
+    <now-constant>
+    <now-constant-nested-shape>
+  ).
+
+<concat-language-case> a sht:EvalNodeExpr;
+  rdfs:label "Test of sparql:concat with language tags that differ only in case";
+  mf:action [
+    sht:nodeExpr [ sparql:concat ("a"@en "b"@EN) ]
+  ];
+  mf:result ("ab"@en).
+
+<multiply-negative-zero> a sht:EvalNodeExpr;
+  rdfs:label "Test of sparql:multiply with a negative zero double result";
+  mf:action [
+    sht:nodeExpr [ sparql:multiply ("-1.0e0"^^xsd:double "0.0e0"^^xsd:double) ]
+  ];
+  mf:result ("-0.0E0"^^xsd:double).
+
+<abs-byte-in-range> a sht:EvalNodeExpr;
+  rdfs:label "Test of sparql:abs with an xsd:byte in the value range";
+  mf:action [
+    sht:nodeExpr [ sparql:abs ("-127"^^xsd:byte) ]
+  ];
+  mf:result (127).
+
+<abs-byte-out-of-range> a sht:EvalNodeExpr;
+  rdfs:label "Test of sparql:abs with an xsd:byte outside of the value range, which is not a valid numeric value";
+  mf:action [
+    sht:nodeExpr [ sparql:abs ("1000"^^xsd:byte) ]
+  ];
+  mf:result sht:Failure.
+
+<now-constant> a sht:EvalNodeExpr;
+  rdfs:label "Test that sparql:now returns the same value within one evaluation";
+  mf:action [
+    sht:nodeExpr [ sparql:sameTerm ([ sparql:now () ] [ sparql:now () ]) ]
+  ];
+  mf:result (true).
+
+ex:NowShape a sh:NodeShape;
+  sh:expression [ sparql:sameTerm ([ shnex:var "focusNode" ] [ sparql:now () ]) ].
+
+<now-constant-nested-shape> a sht:EvalNodeExpr;
+  rdfs:label "Test that sparql:now returns the same value in a shape validated by shnex:filterShape";
+  mf:action [
+    sht:nodeExpr [
+      shnex:count [
+        shnex:nodes [ sparql:now () ];
+        shnex:filterShape ex:NowShape
+      ]
+    ]
+  ];
+  mf:result (1).

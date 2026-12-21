@@ -15,11 +15,11 @@
 <>
   rdf:type mf:Manifest ;
   mf:entries (
-      #TODO <failure-pathValues-two-focusNodes>
-      #TODO <failure-instancesOf-literal>
-      #TODO <failure-instancesOf-mixed>
-      #TODO <failure-nested-propagates>
-      #TODO <failure-if-condition>
+      <failure-pathValues-two-focusNodes>
+      <failure-instancesOf-literal>
+      <failure-instancesOf-mixed>
+      <failure-nested-propagates>
+      <failure-if-condition>
       <failure-list-parameter-multiple-values>
     ) ;
 .

@@ -14,6 +14,8 @@
     <hasValue-multi.ttl>,
     <lessThan-multi.ttl>,
     <lessThanOrEquals-multi.ttl>,
+    <maxListLength-multi.ttl>,
+    <minLength-multi.ttl>,
     <not-multi.ttl>,
     <qualifiedValueShape-node.ttl>,
     <qualifiedValueShapesDisjoint-no-siblings.ttl>,

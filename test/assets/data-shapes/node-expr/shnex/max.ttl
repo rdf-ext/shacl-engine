@@ -13,9 +13,9 @@
   mf:entries (
       <max-empty>
       <max-list-3>
-      #TODO <max-mixed-numerics>
-      #TODO <max-strings>
-      #TODO <max-dates>
+      <max-mixed-numerics>
+      <max-strings>
+      <max-dates>
     ) ;
 .
 

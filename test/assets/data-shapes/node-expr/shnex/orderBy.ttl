@@ -17,7 +17,7 @@
       <orderBy-height>
       <orderBy-desc-false>
       <orderBy-height-desc>
-      #TODO <orderBy-iris-before-literals>
+      <orderBy-iris-before-literals>
       <orderBy-mixed-numerics>
       <orderBy-strings>
     ) ;

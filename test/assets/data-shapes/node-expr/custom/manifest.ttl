@@ -5,5 +5,5 @@
 <>
 	a mf:Manifest ;
 	mf:include <listParameter.ttl> ;
-	#TODO mf:include <namedParameter.ttl> ;
+	mf:include <namedParameter.ttl> ;
 	.

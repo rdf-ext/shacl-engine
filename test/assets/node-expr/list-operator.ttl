@@ -1,0 +1,48 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (
+    <concat-single>
+    <intersection-single>
+    <orderBy-desc-ties>
+  ).
+
+ex:TestNode
+  ex:value 1, 2.
+
+ex:a ex:rank 1.
+ex:b ex:rank 2.
+ex:c ex:rank 1.
+
+<concat-single> a sht:EvalNodeExpr;
+  rdfs:label "Test of shnex:concat with a single node expression that is not a list";
+  mf:action [
+    sht:nodeExpr [ shnex:concat [ shnex:pathValues ex:value ] ];
+    sht:focusNode ex:TestNode;
+    sht:ignoreOrder true
+  ];
+  mf:result (1 2).
+
+<intersection-single> a sht:EvalNodeExpr;
+  rdfs:label "Test of shnex:intersection with a single node expression that is not a list";
+  mf:action [
+    sht:nodeExpr [ shnex:intersection [ shnex:pathValues ex:value ] ];
+    sht:focusNode ex:TestNode;
+    sht:ignoreOrder true
+  ];
+  mf:result (1 2).
+
+<orderBy-desc-ties> a sht:EvalNodeExpr;
+  rdfs:label "Test of shnex:orderBy with shnex:desc true, where nodes with equal keys keep their order";
+  mf:action [
+    sht:nodeExpr [
+      shnex:nodes (ex:a ex:b ex:c);
+      shnex:orderBy [ shnex:pathValues ex:rank ];
+      shnex:desc true
+    ]
+  ];
+  mf:result (ex:b ex:a ex:c).
