@@ -15,7 +15,7 @@
       <intersection-two-lists>
       <intersection-three-lists>
       <intersection-termEquality>
-      #TODO <intersection-single-member>
+      <intersection-single-member>
       <intersection-one-empty>
     ) ;
 .

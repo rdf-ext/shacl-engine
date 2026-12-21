@@ -1,0 +1,40 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<minLength-multi>).
+
+<minLength-multi> a sht:Validate;
+  rdfs:label "Test of sh:minLength with multiple values";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:InvalidResource1;
+          sh:resultPath ex:property;
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:MinLengthConstraintComponent;
+          sh:sourceShape ex:PropertyShape;
+          sh:value "abc"
+        ]
+    ].
+
+ex:TestShape a sh:NodeShape;
+  sh:targetNode ex:InvalidResource1, ex:ValidResource1;
+  sh:property ex:PropertyShape.
+
+ex:PropertyShape
+  sh:path ex:property;
+  sh:minLength 2, 4.
+
+ex:InvalidResource1
+  ex:property "abc".
+
+ex:ValidResource1
+  ex:property "abcd".

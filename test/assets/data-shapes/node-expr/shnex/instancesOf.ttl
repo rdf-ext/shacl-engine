@@ -13,7 +13,7 @@
   mf:entries (
       <instancesOf-base-class>
       <instancesOf-sub-class>
-      #TODO <instancesOf-two-classes>
+      <instancesOf-two-classes>
       <instancesOf-expression>
       <instancesOf-empty>
       <instancesOf-no-instances>

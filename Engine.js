@@ -75,19 +75,20 @@ class Engine {
       variables: this.options.variables
     })
 
-    const expressionFunc = context.functionRegistry.compile(expression, context)
+    const expressionFunc = context.functionRegistry.compile(expression)
     const result = await expressionFunc(context)
 
     return result
   }
 
-  async validate (data, shapes) {
+  async validate (data, shapes, { now } = {}) {
     const focusNode = new PathList({ ...data, factory: this.factory })
     const context = new ValidationContext({
       classResolver: ClassResolver.fromEngine(this, focusNode.dataset),
       engine: this,
       factory: this.factory,
       functionRegistry: this.functionRegistry,
+      now,
       options: this.options,
       validationRegistry: this.validationRegistry,
       variables: this.options.variables

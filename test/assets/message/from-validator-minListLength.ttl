@@ -1,0 +1,35 @@
+@prefix ex: <http://example.org/>.
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sht: <http://www.w3.org/ns/shacl-test#>.
+
+<> a mf:Manifest;
+  mf:entries (<from-validator-minListLength>).
+
+<from-validator-minListLength> a sht:Validate;
+  rdfs:label "Test of message from validator with the sh:minListLength value";
+  mf:action [
+      sht:dataGraph <>;
+      sht:shapesGraph <>
+    ];
+  mf:result [ a sh:ValidationReport;
+      sh:conforms false;
+      sh:result [ a sh:ValidationResult;
+          sh:focusNode ex:List;
+          sh:resultMessage "List is shorter than 2";
+          sh:resultSeverity sh:Violation;
+          sh:sourceConstraintComponent sh:MinListLengthConstraintComponent;
+          sh:sourceShape ex:ListShape;
+          sh:value ex:List
+        ]
+    ].
+
+ex:List
+  rdf:first ex:a;
+  rdf:rest rdf:nil.
+
+ex:ListShape a sh:NodeShape;
+  sh:targetNode ex:List;
+  sh:minListLength 2.

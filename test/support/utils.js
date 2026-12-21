@@ -97,7 +97,9 @@ function normalizeReport (report, expected) {
   }
 
   // reduce the report graph to a defined subset of properties
-  return reportSubgraph().match({ dataset: expected.dataset, term: expected.term })
+  const subgraph = reportSubgraph().match({ dataset: expected.dataset, term: expected.term })
+
+  return addSourceConstraints(subgraph, expected.dataset)
 }
 
 async function parseString (mediaType, content) {
@@ -110,6 +112,34 @@ async function parseString (mediaType, content) {
   const stream = parser.import(input)
 
   return rdf.dataset(await chunks(stream))
+}
+
+// adds the blank node structures of sh:sourceConstraint values, which are copied from the shapes graph to the report
+function addSourceConstraints (subgraph, dataset) {
+  const pending = [...subgraph.match(null, ns.sh.sourceConstraint)]
+    .map(quad => quad.object)
+    .filter(term => term.termType === 'BlankNode')
+  const visited = new TermSet()
+
+  while (pending.length > 0) {
+    const subject = pending.pop()
+
+    if (visited.has(subject)) {
+      continue
+    }
+
+    visited.add(subject)
+
+    for (const quad of dataset.match(subject)) {
+      subgraph.add(quad)
+
+      if (quad.object.termType === 'BlankNode') {
+        pending.push(quad.object)
+      }
+    }
+  }
+
+  return subgraph
 }
 
 const reportSubgraph = () => {

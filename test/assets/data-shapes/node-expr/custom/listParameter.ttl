@@ -14,20 +14,20 @@
 <>
   rdf:type mf:Manifest ;
   mf:entries (
-      #TODO <listParameter-spacedConcat>
-      #TODO <listParameter-single-argument-list>
-      #TODO <listParameter-single-argument-shorthand>
-      #TODO <listParameter-expression-argument>
-      #TODO <listParameter-nested>
-      #TODO <listParameter-no-arguments>
-      #TODO <listParameter-second-argument>
-      #TODO <listParameter-missing-optional-argument>
-      #TODO <listParameter-undeclared-parameters>
-      #TODO <listParameter-argument-sees-outer-scope>
+      <listParameter-spacedConcat>
+      <listParameter-single-argument-list>
+      <listParameter-single-argument-shorthand>
+      <listParameter-expression-argument>
+      <listParameter-nested>
+      <listParameter-no-arguments>
+      <listParameter-second-argument>
+      <listParameter-missing-optional-argument>
+      <listParameter-undeclared-parameters>
+      <listParameter-argument-sees-outer-scope>
       <listParameter-failure-multi-valued-argument>
       <listParameter-failure-body-multiple>
-      #TODO <listParameter-constant-body-argument>
-      #TODO <listParameter-constant-body-unbound-argument>
+      <listParameter-constant-body-argument>
+      <listParameter-constant-body-unbound-argument>
     ) ;
 .
 

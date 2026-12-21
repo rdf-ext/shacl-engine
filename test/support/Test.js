@@ -138,6 +138,7 @@ class NodeExpressionTest extends Test {
     this.entryList = entryList
     this.base = null
     this.focusNode = null
+    this.ignoreOrder = false
     this.nodeExpr = null
     this.variables = null
   }
@@ -150,6 +151,7 @@ class NodeExpressionTest extends Test {
     await super.init()
 
     this.nodeExpr = this.action.out(ns.sht.nodeExpr)
+    this.ignoreOrder = this.action.out(ns.sht.ignoreOrder).value === 'true'
     this.variables = new Map(this.action.trim().out()
       .filter(ptr => ptr.ptrs[0].edges[0].quad.predicate.value.startsWith('http://www.w3.org/ns/shacl-test#scope-'))
       .map(ptr => {
@@ -182,7 +184,7 @@ class NodeExpressionTest extends Test {
     const actual = result.ptrs.map(ptr => ptr.term)
     const expected = [...this.result.list()].map(ptr => ptr.term)
 
-    listEqual(actual, expected)
+    listEqual(actual, expected, { ignoreOrder: this.ignoreOrder })
   }
 
   static async load ({ entry, entryList }) {

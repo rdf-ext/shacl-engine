@@ -13,7 +13,7 @@
   mf:entries (
       <flatMap-list>
       <flatMap-allSkills>
-      #TODO <flatMap-default-focusNode>
+      <flatMap-default-focusNode>
       <flatMap-empty-nodes>
       <flatMap-constant>
     ) ;

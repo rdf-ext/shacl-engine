@@ -12,6 +12,7 @@ import Test from './support/Test.js'
       'result details': 'assets/details/manifest.ttl',
       message: 'assets/message/manifest.ttl',
       miscellaneous: 'assets/misc/manifest.ttl',
+      'node expressions': 'assets/node-expr/manifest.ttl',
       severity: 'assets/severity/manifest.ttl',
       sparql: 'assets/sparql/manifest.ttl',
       'subclass lookup': 'assets/subclass/manifest.ttl'
@@ -19,7 +20,8 @@ import Test from './support/Test.js'
 
     const functions = {
       custom12: sparqlFunctions,
-      'data-shapes test suite': sparqlFunctions
+      'data-shapes test suite': sparqlFunctions,
+      'node expressions': sparqlFunctions
     }
 
     const constraints = {

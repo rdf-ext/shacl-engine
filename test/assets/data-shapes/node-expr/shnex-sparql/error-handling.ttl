@@ -25,35 +25,35 @@
   mf:entries (
       <error-type-error>
       <error-division-by-zero>
-      #TODO <unbound-argument-no-value>
+      <unbound-argument-no-value>
       <error-failing-argument>
-      #TODO <coalesce-skips-failing-argument>
-      #TODO <coalesce-skips-erroring-function>
-      #TODO <if-skips-failing-then>
-      #TODO <if-skips-failing-else>
-      #TODO <coalesce-skips-multi-valued-argument>
-      #TODO <coalesce-stops-before-multi-valued-argument>
-      #TODO <if-skips-multi-valued-else>
+      <coalesce-skips-failing-argument>
+      <coalesce-skips-erroring-function>
+      <if-skips-failing-then>
+      <if-skips-failing-else>
+      <coalesce-skips-multi-valued-argument>
+      <coalesce-stops-before-multi-valued-argument>
+      <if-skips-multi-valued-else>
       <error-precedes-unbound-argument-first>
       <error-precedes-unbound-argument-second>
-      #TODO <coalesce-skips-unbound-and-failing-arguments>
+      <coalesce-skips-unbound-and-failing-arguments>
       <if-unbound-then-selected>
       <if-unbound-else-selected>
-      #TODO <if-skips-unbound-then>
+      <if-skips-unbound-then>
       <coalesce-all-unbound>
-      #TODO <coalesce-ignores-later-failing-argument>
+      <coalesce-ignores-later-failing-argument>
       <coalesce-all-failing>
       <if-failing-then-selected>
       <if-failing-else-selected>
-      #TODO <logical-and-false-and-failing>
-      #TODO <logical-and-failing-and-false>
+      <logical-and-false-and-failing>
+      <logical-and-failing-and-false>
       <logical-and-true-and-failing>
-      #TODO <logical-and-false-and-unbound>
+      <logical-and-false-and-unbound>
       <logical-and-true-and-unbound>
-      #TODO <logical-or-true-or-failing>
-      #TODO <logical-or-failing-or-true>
+      <logical-or-true-or-failing>
+      <logical-or-failing-or-true>
       <logical-or-false-or-failing>
-      #TODO <logical-or-true-or-unbound>
+      <logical-or-true-or-unbound>
       <logical-or-false-or-unbound>
     ) ;
 .

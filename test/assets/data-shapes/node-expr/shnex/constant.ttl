@@ -13,7 +13,7 @@
   mf:entries (
       <constant-iri>
       <constant-literal>
-      #TODO <constant-tt>
+      <constant-tt>
     ) ;
 .
 <constant-iri>

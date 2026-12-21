@@ -11,4 +11,5 @@
     <from-shape-property.ttl>,
     <from-shape-property-multiple.ttl>,
     <from-validator.ttl>,
+    <from-validator-minListLength.ttl>,
     <with-variable.ttl>.
