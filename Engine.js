@@ -1,5 +1,8 @@
 import TermSet from '@rdfjs/term-set'
 import { PathList } from 'grapoi'
+import ArithmeticValue from 'rdf-datatypes/ArithmeticValue.js'
+import { Registry } from 'rdf-datatypes/core.js'
+import builtins from 'rdf-datatypes/datatypes.js'
 import ClassResolver from './lib/ClassResolver.js'
 import constraints from './lib/constraints.js'
 import functions from './lib/functions.js'
@@ -14,6 +17,7 @@ class Engine {
   constructor (dataset, { factory, ...options }) {
     this.factory = factory
     this.options = options
+    this.datatypes = new Registry(builtins, { factory, Numeric: ArithmeticValue })
 
     this.functionRegistry = new FunctionRegistry({ factory: this.factory, functions })
     this.validationRegistry = new ConstraintRegistry({ constraints })
@@ -65,6 +69,7 @@ class Engine {
   async eval (data, expression) {
     const context = new FunctionContext({
       classResolver: ClassResolver.fromEngine(this, data.dataset),
+      datatypes: this.datatypes,
       engine: this,
       expression,
       factory: this.factory,
@@ -85,6 +90,7 @@ class Engine {
     const focusNode = new PathList({ ...data, factory: this.factory })
     const context = new ValidationContext({
       classResolver: ClassResolver.fromEngine(this, focusNode.dataset),
+      datatypes: this.datatypes,
       engine: this,
       factory: this.factory,
       functionRegistry: this.functionRegistry,
