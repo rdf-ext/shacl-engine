@@ -2,7 +2,7 @@ import rdfDataModel from '@rdfjs/data-model'
 import rdfDataset from '@rdfjs/dataset'
 import toNT from '@rdfjs/to-ntriples'
 import fromFile from 'rdf-utils-fs/fromFile.js'
-import Validator from '../Validator.js'
+import Engine from '../Engine.js'
 
 async function main () {
   // read the shape and data from the list coverage test
@@ -13,11 +13,11 @@ async function main () {
     dataset.add(quad)
   }
 
-  // create a validator instance for the shapes in the given dataset
-  const validator = new Validator(dataset, { coverage: true, factory: rdfDataModel })
+  // create an engine instance for the shapes in the given dataset
+  const engine = new Engine(dataset, { coverage: true, factory: rdfDataModel })
 
   // run the validation process
-  const report = await validator.validate({ dataset })
+  const report = await engine.validate({ dataset })
 
   // check if the data conforms to the given shape
   console.log(`conforms: ${report.conforms}`)
